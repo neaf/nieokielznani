@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poznajmy się | Nieokiełznani</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="https://nieokielznani.pl/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="page">
+        <aside class="photo">
+            <div class="stack" id="polaroid">
+                <figure class="polaroid" data-pos="1"><img src="/dogs-3.jpg" width="560" height="750" alt="" loading="lazy"></figure>
+                <figure class="polaroid" data-pos="2"><img src="/dogs-1.jpg" width="560" height="750" alt="" loading="lazy"></figure>
+                <figure class="polaroid" data-pos="3"><img src="/dogs-4.jpg" width="560" height="750" alt="" loading="lazy"></figure>
+                <figure class="polaroid" data-pos="0">
+                    <img src="/dogs.jpg" width="560" height="750" alt="Dwa psy w sweterkach niosą razem jeden długi patyk na jesiennej łące.">
+                    <figcaption id="caption">Wybierz termin</figcaption>
+                </figure>
+            </div>
+            </aside>
+
+        <div class="panel">
+            <a class="back" href="https://nieokielznani.pl/">&larr; nieokielznani.pl</a>
+            <h1>Poznajmy się</h1>
+            <p class="lead">Bezpłatna rozmowa online, 1 godzina. Poznamy waszą sytuację i sprawdzimy, czy chcemy razem pracować.</p>
+
+            <section id="pick" aria-live="polite">
+                <p id="status" class="status">Ładuję terminy…</p>
+                <div id="calendar" hidden>
+                    <div class="cal-head">
+                        <button type="button" class="nav" id="prev" aria-label="Poprzedni miesiąc">&lsaquo;</button>
+                        <h2 id="month"></h2>
+                        <button type="button" class="nav" id="next" aria-label="Następny miesiąc">&rsaquo;</button>
+                    </div>
+                    <div class="grid weekdays" aria-hidden="true">
+                        <span>pon</span><span>wt</span><span>śr</span><span>czw</span><span>pt</span><span>sob</span><span>nd</span>
+                    </div>
+                    <div class="grid" id="grid"></div>
+                </div>
+                <div id="times-wrap" hidden>
+                    <h2 class="small">Godzina</h2>
+                    <div id="times" class="times"></div>
+                </div>
+            </section>
+
+            <form id="form" hidden novalidate>
+                <h2 class="small">Twoje dane</h2>
+                <label>Imię i nazwisko
+                    <input name="name" autocomplete="name" required maxlength="100">
+                </label>
+                <label>Email
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Telefon <span class="muted">(opcjonalnie)</span>
+                    <input name="phone" type="tel" autocomplete="tel" maxlength="30">
+                </label>
+                <input name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p id="error" class="error" role="alert" hidden></p>
+                <button class="btn" type="submit">Umów rozmowę</button>
+            </form>
+
+            <section id="done" hidden>
+                <h2 class="small">Termin zarezerwowany</h2>
+                <p>Potwierdzenie i zaproszenie do kalendarza przyjdą na podany email. Sprawdź też folder ze spamem.</p>
+            </section>
+
+            <p class="foot">Coś nie gra? <a href="mailto:kontakt@nieokielznani.pl">kontakt@nieokielznani.pl</a> lub <a href="tel:+48796244296">796 244 296</a></p>
+        </div>
+    </main>
+    <script src="/app.js"></script>
+</body>
+</html>
